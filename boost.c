@@ -83,7 +83,7 @@ int main(int argc, char **argv) {
 
     int target = argc > 1 ? atoi(argv[1]) : 30;
     int dur = argc > 2 ? atoi(argv[2]) : 600;
-    if (target < 10 || target > 60 || target % 5 || dur < 200 || dur > 2000 || dur % 100) {
+    if (target < 10 || target > 100 || target % 5 || dur < 200 || dur > 2000 || dur % 100) {
         puts("Target 10-60 (kelipatan 5), durasi 200-2000 (kelipatan 100)");
         return 1;
     }

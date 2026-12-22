@@ -1,0 +1,16 @@
+name: build-boost
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile arm64
+        run: |
+          "$ANDROID_NDK_LATEST_HOME"/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android33-clang \
+            -O2 -Wall -Wextra -Werror -s -o boost boost.c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boost-arm64
+          path: boost
+          
